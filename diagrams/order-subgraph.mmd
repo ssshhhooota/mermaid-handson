@@ -2,11 +2,13 @@ flowchart TD
   classDef ok fill:#d3f9d8,stroke:#2f9e44,color:#1b4332
   classDef ng fill:#ffe3e3,stroke:#e03131,color:#5c0011
 
+  %% 定義
+
   order([顧客が注文する])
   stock{在庫はあるか}
   draw[在庫を引き当てる]
   register[[取り寄せを登録する]]
-  paid[注文を Paid にする]:::ok
+  paid[注文を Paid にする]
   back[引き当てを戻す]
   cancel[注文を Cancelled にする]:::ng
   instruction[倉庫へ出荷を指示する]
@@ -18,8 +20,9 @@ flowchart TD
     claim["決済サービスに請求する(外部API)"]
     paymentSucceeded{決済は成功したか}
 
-    claim --> paymentSucceeded
   end
+
+  %% 接続
 
   order --> stock
   stock -->|あり| draw
@@ -28,5 +31,9 @@ flowchart TD
   paymentSucceeded -->|成功| paid ---> instruction ---> db ---> wait
   paymentSucceeded -->|失敗| back ---> cancel
   register ---> cancel
+
+  claim --> paymentSucceeded
+
+  class paid ok
 
 

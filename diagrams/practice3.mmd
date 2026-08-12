@@ -1,0 +1,13 @@
+flowchart TD
+  %% 定義
+  confirmed([注文を確定する])
+  pay[決済する]
+  instruction[倉庫へ出荷を指示する]
+  send[注文確認メールを送る]
+  number[配送追跡番号]
+  %% 接続
+  confirmed ==>|決済する| pay
+  pay ==>|主経路| instruction
+  instruction --- number
+  pay -.->|非同期| send
+  send ~~~ number

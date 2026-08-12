@@ -1,0 +1,24 @@
+flowchart TD
+  %% 定義
+  accepted([返品リクエストを受け付ける])
+  within?{返品期限内か}
+  shape?{商品の状態は良いか}
+  deny[返品を却下する]
+  refundSucceeded?{返金は成功したか}
+  back[在庫に戻す]
+  retry[[返金リトライを登録する]]
+  complete([返品を完了する])
+
+
+  %% 接続
+  accepted --> within?
+  within? -->|期限内| shape?
+  within? -->|期限切れ| deny
+  shape? --> |良い| refundSucceeded?
+  shape? --> |不良| deny
+  refundSucceeded? -->|成功| back
+  refundSucceeded? -->|失敗| retry
+  back --> complete
+  retry --> complete
+  deny --> complete
+

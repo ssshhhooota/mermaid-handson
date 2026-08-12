@@ -1,0 +1,9 @@
+flowchart LR
+  %% 定義
+  write[レビューを書く]
+  check[禁止語をチェックする]
+  save[レビューを保存する]
+  display[書籍ページに表示する]
+  %% 接続
+  write ---> check ---> save ---> display
+

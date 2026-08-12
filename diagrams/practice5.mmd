@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph client[クライアント]
+    direction TD
+
+    browser[ブラウザ]
+    mobile[モバイルアプリ]
+
+    browser --> mobile
+  end
+
+  subgraph bookshelf[BookShelf 本体]
+    direction TD
+
+    api[API]
+    db[(注文DB)]
+
+    api --> db
+  end
+  
+  subgraph external[外部サービス]
+    direction TD
+
+    service[決済サービス]
+    ledger[(入金台帳)]
+
+    service --> ledger
+  end
+
+  client --> bookshelf
+  bookshelf --> external
+
+  

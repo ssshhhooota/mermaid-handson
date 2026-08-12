@@ -1,0 +1,13 @@
+flowchart LR
+  %% 定義
+  start([会員登録を始める])
+  input[/メールアドレスを入力する/]
+  registered{登録済みのアドレスか}
+  db[(会員DB)]
+  inCase[[パスワード再設定を案内する]]
+  finish([会員登録を終える])
+
+  %% 接続
+  start --> input --> registered
+  registered -->|いいえ| db --> finish
+  registered -->|はい| inCase --> finish

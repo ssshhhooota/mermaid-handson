@@ -1,0 +1,17 @@
+flowchart TD
+  classDef ok fill:#d3f9d8,stroke:#2f9e44,color:#1b4332
+  classDef ng fill:#ffe3e3,stroke:#e03131,color:#5c0011
+  upload([書影をアップロードする])
+  pass{検査に通ったか}
+  generate[サムネイルを生成する]
+  publish[書籍ページに公開する]
+  move[隔離領域へ移す]
+  notify[管理者へ通知する]
+
+  upload --> pass
+  pass -->|通過| generate:::ok --> publish
+  pass -->|検出| move --> notify
+
+  publish:::ok
+
+  class move,notify ng

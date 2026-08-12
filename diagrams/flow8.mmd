@@ -1,0 +1,29 @@
+flowchart TD
+  classDef ok fill:#d3f9d8,stroke:#2f9e44,color:#1b4332
+  classDef ng fill:#ffe3e3,stroke:#e03131,color:#5c0011
+
+  detect([入荷を検品する])
+  insufficient{数量は足りているか}
+  register[[追加発注を登録する]]
+  cancel[注文を Cancelled にする]:::ng
+  notify[再入荷メールを送る]
+  draw[予約注文に引き当てる]
+  paid[注文を Paid にする]:::ok
+  db[(在庫DB)]
+  instruct([倉庫へ出荷を指示する])
+  return[引き当てを戻す]
+
+  subgraph payment[決済フェーズ]
+    direction TD
+    claim["決済サービスに請求する(与信は予約時に確保済み)"]
+    succeeded{売上確定は成功したか}
+
+    claim --> succeeded
+  end
+
+  detect --> insufficient
+  insufficient -->|不足| register --> cancel
+  insufficient -->|充足| draw --> payment
+  cancel -->|入荷次第| notify
+  succeeded -->|失敗| return --> cancel
+  succeeded -->|成功| paid --> db --> instruct

@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor 顧客
+  box rgb(235,245,255) BookShelf
+      participant Web
+      participant API as 注文 API
+  end
+  box rgb(250,240,235) 外部
+      participant 決済 as 決済サービス
+      participant 倉庫
+  end
+  顧客->>Web: 注文を確定する
+  Web->>+API: POST /orders
+  Note right of API: この時点で注文は Pending
+  API->>+決済: 与信を取る
+  決済-->>-API: 承認結果を返す
+  alt 決済成功
+      API->>+倉庫: 在庫を引き当てる
+      倉庫-->>-API: 引当 OK
+      API-)倉庫: 出荷を指示する
+      API-->>Web: 201 Created（Paid）
+  else 決済失敗
+      API->>API: 注文を Cancelled にする
+      API--xWeb: 402 Payment Required
+  end
+  deactivate API
+  Web-->>顧客: 結果を表示する
+

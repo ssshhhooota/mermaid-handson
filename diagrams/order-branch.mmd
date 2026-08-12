@@ -1,0 +1,9 @@
+flowchart TD
+  start([注文を受け付ける]) --> stock{在庫はあるか？}
+  stock -->|あり| hold[在庫を引き当てる]
+  stock -->|なし| backorder[[取り寄せを登録する]]
+  hold --> pay{決済は成功したか？}
+  pay -->|成功| ship[倉庫へ出荷を指示する]
+  pay -->|失敗| release[引き当てを戻す]
+  backorder --> cancel
+  ship --> done([配送完了を待つ])

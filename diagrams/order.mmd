@@ -1,5 +1,25 @@
-flowchart TD
-  A[顧客が注文する] --> B{在庫はあるか}
-  B -- あり --> C[決済する]
-  B -- なし --> D[取り寄せる]
-  C --> E[発送する]
+flowchart LR
+  rect[短形]
+  round(角丸)
+  stadium([スタジアム])
+  sub[[サブルーチン]]
+  db[(円筒)]
+  circle((円))
+  rhombus{菱形}
+  hex{{六角形}}
+  para[/平行四辺形/]
+  parb[\逆平行四辺形\]
+  trap[/台形\]
+  trapb[\逆台形/]
+
+  rect --> round
+  round --- stadium
+  sub -.-> db
+  db -.- circle
+  rhombus ==> hex
+  hex ~~~ para
+
+  check{在庫はあるか？} -->|あり| pick[在庫を引き当てる]
+  check -- なし --> back[取り寄せを登録する]
+  pick -.入荷待ち.-> mail[入荷メールを送る]
+  pick ==予約扱い==> pending[入荷待ちにする]

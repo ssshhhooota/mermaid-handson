@@ -1,0 +1,19 @@
+stateDiagram-v2
+  direction LR
+  
+  state "支払い待ち" as Pending
+  state "支払い済み" as Paid
+  state "発送済み" as Shipped
+  state "配達完了" as Delivered
+  state "キャンセル" as Cancelled
+  state authorize <<choice>>
+
+  [*] --> Pending: 注文を確定
+  Pending --> authorize: 決済APIを呼ぶ
+  authorize --> Paid: 与信 OK
+  authorize --> Cancelled: 与信 NG
+  Pending --> Cancelled: 顧客がキャンセル
+  Paid --> Shipped: 倉庫が出荷
+  Shipped --> Delivered: 顧客が受け取り
+  Delivered --> [*]
+  Cancelled --> [*]

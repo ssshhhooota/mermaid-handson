@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant api as 注文 API
+  participant ware as 倉庫
+  participant ns as 通知サービス
+
+  api->>ware: 在庫を引き当てる
+  ware-->>api: 引当OK
+  api-)ns: 注文確認メールを送る
+  api->>ware: 予約分も引き当てる
+  ware--xapi: 在庫が足りない

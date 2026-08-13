@@ -1,0 +1,30 @@
+sequenceDiagram
+  autonumber
+  actor customer as 顧客
+
+  box BookShelf
+    participant web as Web
+    participant api as 返品API
+  end
+
+  box 外部
+    participant service as 決済サービス
+    participant ware as 倉庫
+  end
+
+  customer->>web: 返品を申請する
+  web->>+api: POST /returns
+  Note right of api: この時点で返品は Requested
+  api->>+ware: 返品された商品を検品する
+  ware-->>-api: 検品結果を返す
+  alt 検品 OK
+    api->>+service: 返金を依頼する
+    service-->>-api: 返金を受け付ける
+    api-)customer: 返金完了メールを送る
+    api-->web: 200 OK (Refunded)
+  else 検品 NG
+    api->api: 商品を Rejected する
+    api--xweb: 409 Conflict
+  end
+  web-->customer: 結果を表示する
+    

@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant api as レビューAPI
+  participant es as 審査サービス
+  participant ns as 通知サービス
+
+  api->>es: 禁止語を判定する
+  alt 自動承認
+    es-->>api: 違反スコア 0.1
+    api->>api: レビューを Published にする
+  else 要目視確認
+    es-->>api: 違反スコア 0.5
+    api->>ns: 運営へ確認を依頼する
+  else 自動却下
+    es--xapi: 違反スコア 0.9
+    api->>api: レビューを Rejected にする
+  end
+  opt ネタバレ申告がある
+    api->>api: 本文を折りたたみ表示にする
+  end
+

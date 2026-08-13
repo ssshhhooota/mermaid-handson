@@ -1,0 +1,13 @@
+sequenceDiagram
+  actor 顧客 as cus
+  box BookShelf
+    participant web as Web フロント
+    participant api as 返品 API
+  end
+  box Blue 外部
+    participant ser as 決済サービス
+    participant sou as 倉庫
+  end
+
+  cus->>web: 返品を申請する
+

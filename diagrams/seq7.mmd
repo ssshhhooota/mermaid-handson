@@ -1,0 +1,24 @@
+sequenceDiagram
+  participant batch as 定期便バッチ
+  participant api as 注文 API
+  participant service as 決済サービス
+  participant ware as 倉庫
+
+  loop 契約中の会員ごと
+    batch->>api: 今月分の注文を作る
+  end
+  critical 決済サービスに接続する
+    api->>service: 月額を請求する
+  option タイムアウト
+    api->>api: 5 分後に 1 回だけ再送する
+  option カード期限切れ
+    api->>batch: 会員を停止予定にする
+  end
+  par 出荷を指示する
+    api-)ware: 出荷を指示する
+  and 会員に通知する
+    api-)batch: 発送予定日を通知する
+  end
+  break 在庫が確保できない
+    api->>ware: 引当を取り消す
+  end

@@ -1,0 +1,12 @@
+sequenceDiagram
+  actor customer as 顧客
+  participant web as Web
+  participant api as 返品 API
+  participant service as 決済サービス
+
+  Note left of customer: 商品を取り込み
+  Note over web,api: ここまでが自社ネットワーク
+  Note right of service: 返金は元の決済手段にのみ返す
+  customer->>web: 返品を申請する
+  web->>api: POST /returns
+  api->>service: 返金を依頼する

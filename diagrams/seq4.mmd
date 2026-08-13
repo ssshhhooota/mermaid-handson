@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant web as Web
+  participant api as 注文 API
+  participant service as 決済サービス
+  
+  web->>+api: POST /orders
+  api->>+service: 与信を取る
+  service-->>-api: 承認する
+  api-->>-web: 201 Created
+
+
